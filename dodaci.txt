@@ -1,0 +1,5 @@
+Kutije i kartice se lagano pojave odozdo kad se stranica otvori (animacija preko @keyframes).
+Link "Nazad na vrh" u podnožju svake stranice, sa glatkim klizanjem (scroll-behavior: smooth).
+Oznake (tagovi) uz svaku blog objavu, prikazane kao male obojene pilule.
+Sekcija "Česta pitanja" na stranici Kontakt koja se otvara i zatvara klikom (details i summary), bez JavaScripta.
+Kartice u galeriji se podignu i dobiju sjenu, a slika u njima se blago uveća kad se pređe mišem preko njih.

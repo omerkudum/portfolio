@@ -1,0 +1,595 @@
+/* ---------- osnova ---------- */
+/* border-box da mi padding ne povećava širinu elemenata */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* ---------- boje ---------- */
+/* sve boje su ovdje, ostatak fajla ih uzima preko var() */
+:root {
+    --boja-pozadina: #F4F7FB;
+    --boja-povrsina: #FFFFFF;
+    --boja-led: #E3EEF9;
+    --boja-rub: #DCE3EC;
+    --boja-tekst: #0F1B2D;
+    --boja-tekst-blagi: #4A5A70;
+    --boja-glavna: #13294B;
+    --boja-glavna-hover: #1F3D6B;
+    --boja-link: #1D5FA8;
+    --boja-svijetli-tekst: #F4F7FB;
+    --boja-akcent: #F2994A;
+    --boja-akcent-hover: #F7B577;
+    --boja-sjena: #0F1B2D14;
+    --boja-sjena-jaka: #0F1B2D26;
+}
+
+/* ---------- tipografija i okvir stranice ---------- */
+/* body je grid sa 3 reda (header, main, footer), srednji je 1fr pa footer ostaje dole */
+html {
+    scroll-behavior: smooth; /* dodatak: glatko vraćanje na vrh */
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 2rem;
+    font-family: "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--boja-tekst);
+    background-color: var(--boja-pozadina);
+}
+
+h1,
+h2 {
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--boja-glavna);
+}
+
+h1 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 1rem;
+}
+
+p {
+    margin: 0 0 1rem;
+}
+
+header,
+main,
+footer {
+    width: calc(100% - 2rem);
+    max-width: 1200px;
+    margin-inline: auto;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ---------- linkovi i fokus ---------- */
+a {
+    color: var(--boja-link);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--boja-glavna);
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus,
+summary:focus {
+    outline: 3px solid var(--boja-akcent);
+    outline-offset: 3px;
+}
+
+/* ---------- header i navigacija ---------- */
+/* navbar je flexbox, header je sticky da ostane gore pri skrolanju */
+header {
+    position: sticky;
+    top: 0.75rem;
+    z-index: 5;
+    margin-top: 0.75rem;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 18px;
+    background-color: var(--boja-glavna);
+    box-shadow: 0 0.5rem 1.5rem var(--boja-sjena-jaka);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    border-radius: 10px;
+}
+
+.logo:hover,
+.logo:focus {
+    background-color: var(--boja-glavna-hover);
+}
+
+.logo img {
+    width: 3rem;
+}
+
+.linkovi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.linkovi a {
+    display: flex;
+    align-items: center;
+    min-height: 44px; /* linkovi u navigaciji min 44px */
+    padding: 0 1rem;
+    border-radius: 999px;
+    color: var(--boja-svijetli-tekst);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.linkovi a:hover,
+.linkovi a:focus {
+    color: var(--boja-svijetli-tekst);
+    background-color: var(--boja-glavna-hover);
+}
+
+/* link stranice na kojoj se trenutno nalazim */
+.linkovi a[aria-current="page"] {
+    background-color: var(--boja-akcent);
+    color: var(--boja-tekst);
+}
+
+/* ---------- kutije i dugmad (koriste se na više stranica) ---------- */
+.uvod {
+    max-width: 40rem;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+    color: var(--boja-tekst-blagi);
+}
+
+.kutija {
+    padding: 2rem;
+    border: 1px solid var(--boja-rub);
+    border-radius: 24px;
+    background-color: var(--boja-povrsina);
+    box-shadow: 0 0.25rem 1rem var(--boja-sjena);
+}
+
+/* tamna kutija na početnoj (mora imati obje klase) */
+.kutija.istaknuto {
+    border-color: var(--boja-glavna);
+    background-color: var(--boja-glavna);
+    color: var(--boja-svijetli-tekst);
+}
+
+.istaknuto h2 {
+    color: var(--boja-svijetli-tekst);
+}
+
+.dugme {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.5rem;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--boja-glavna);
+    color: var(--boja-svijetli-tekst);
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.dugme:hover,
+.dugme:focus {
+    color: var(--boja-svijetli-tekst);
+    background-color: var(--boja-glavna-hover);
+}
+
+.istaknuto .dugme {
+    background-color: var(--boja-akcent);
+    color: var(--boja-tekst);
+}
+
+.istaknuto .dugme:hover,
+.istaknuto .dugme:focus {
+    background-color: var(--boja-akcent-hover);
+    color: var(--boja-tekst);
+}
+
+/* ---------- početna ---------- */
+/* na telefonu jedna kolona, na većem ekranu 12 kolona (vidi media query dole) */
+.stranica {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+.osnovne-informacije {
+    display: flex;
+    align-items: flex-end;
+    min-height: 16rem;
+    background-image: linear-gradient(135deg, var(--boja-povrsina), var(--boja-led));
+}
+
+.osnovne-informacije i {
+    font-weight: 400;
+    color: var(--boja-tekst-blagi);
+}
+
+.osnovne-informacije b {
+    color: var(--boja-glavna);
+}
+
+.slika {
+    width: 100%;
+    height: 100%;
+    min-height: 16rem;
+    padding: 0;
+    object-fit: cover;
+}
+
+.o-meni p {
+    color: var(--boja-tekst-blagi);
+}
+
+.o-meni p:first-of-type {
+    font-size: 1.125rem;
+    color: var(--boja-tekst);
+}
+
+.izdvojeno ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.izdvojeno li {
+    border-bottom: 1px solid var(--boja-rub);
+}
+
+.izdvojeno a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--boja-tekst);
+    text-decoration: none;
+}
+
+.izdvojeno a::after {
+    content: "→";
+    color: var(--boja-akcent);
+    transition: transform 0.2s;
+}
+
+.izdvojeno a:hover,
+.izdvojeno a:focus {
+    color: var(--boja-link);
+}
+
+.izdvojeno a:hover::after {
+    transform: translateX(0.3rem);
+}
+
+/* ---------- tabela ---------- */
+/* omot ima overflow-x da se na telefonu pomjera samo tabela, ne cijela stranica */
+.tabela-omot {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+caption {
+    text-align: left;
+    margin-bottom: 0.75rem;
+    color: var(--boja-tekst-blagi);
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--boja-rub);
+}
+
+thead th {
+    border-bottom: 2px solid var(--boja-glavna);
+    color: var(--boja-glavna);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* svaki drugi red tabele malo obojen */
+tbody tr:nth-child(even) {
+    background-color: var(--boja-pozadina);
+}
+
+/* ---------- galerija ---------- */
+/* auto-fit + minmax: browser sam računa koliko kartica stane u red */
+.galerija {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+}
+
+.kartica {
+    overflow: hidden;
+    border: 1px solid var(--boja-rub);
+    border-radius: 24px;
+    background-color: var(--boja-povrsina);
+    box-shadow: 0 0.25rem 1rem var(--boja-sjena);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.kartica > img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+/* dodatak: kartica se podigne na hover */
+.kartica:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem var(--boja-sjena-jaka);
+}
+
+.kartica:hover > img {
+    transform: scale(1.05);
+}
+
+.kartica h2 {
+    margin: 1.25rem 1.5rem 0.25rem;
+    font-size: 1.15rem;
+}
+
+.kartica p {
+    margin: 0 1.5rem 1.5rem;
+    color: var(--boja-tekst-blagi);
+}
+
+/* ---------- blog ---------- */
+.objava {
+    margin-bottom: 1.5rem;
+}
+
+.objava p {
+    max-width: 45rem;
+}
+
+.datum {
+    font-size: 0.875rem;
+    color: var(--boja-tekst-blagi);
+}
+
+/* dodatak: tagovi ispod naslova objave */
+.oznake {
+    list-style: none;
+    padding: 0;
+    margin: -0.5rem 0 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.oznake li {
+    padding: 0.15rem 0.8rem;
+    border-radius: 999px;
+    background-color: var(--boja-led);
+    color: var(--boja-glavna);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* ---------- kontakt (forma, mapa, česta pitanja) ---------- */
+.kontakt-raspored {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+fieldset {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    border: none;
+}
+
+legend {
+    margin-bottom: 0.5rem;
+    color: var(--boja-glavna);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+label {
+    display: block;
+    margin: 0.75rem 0 0.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--boja-rub);
+    border-radius: 12px;
+    background-color: var(--boja-pozadina);
+    color: var(--boja-tekst);
+    font: inherit;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: var(--boja-link);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    background-color: var(--boja-povrsina);
+}
+
+.mapa {
+    width: 100%;
+    height: 18rem;
+    margin-bottom: 2rem;
+    border: 0;
+    border-radius: 16px;
+}
+
+/* dodatak: česta pitanja na kontaktu */
+details {
+    margin-bottom: 0.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--boja-rub);
+    border-radius: 12px;
+    background-color: var(--boja-pozadina);
+}
+
+summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+summary:hover {
+    color: var(--boja-link);
+}
+
+/* ---------- footer ---------- */
+.podnozje {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 18px;
+    background-color: var(--boja-glavna);
+    color: var(--boja-svijetli-tekst);
+}
+
+.podnozje p {
+    margin: 0;
+    font-size: 0.875rem;
+}
+
+.podnozje a {
+    color: var(--boja-svijetli-tekst);
+    font-size: 0.875rem;
+}
+
+.podnozje a:hover,
+.podnozje a:focus {
+    color: var(--boja-akcent);
+}
+
+.podnozje-linkovi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.na-vrh {
+    font-weight: 700;
+}
+
+/* ---------- animacija ---------- */
+/* dodatak: kutije i kartice se lagano pojave odozdo kad se stranica otvori */
+@keyframes pojavi-se {
+    from {
+        opacity: 0;
+        transform: translateY(1.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kutija,
+.kartica {
+    animation: pojavi-se 0.6s ease-out;
+}
+
+/* ---------- veći ekrani (od 768px) ---------- */
+/* početna prelazi u 12 kolona i h1 postaje veći */
+@media (min-width: 48rem) {
+    h1 {
+        font-size: 3.25rem;
+    }
+
+    .stranica {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .osnovne-informacije,
+    .o-meni {
+        grid-column: span 7;
+    }
+
+    .slika,
+    .izdvojeno {
+        grid-column: span 5;
+    }
+
+    .vjestine {
+        grid-column: span 8;
+    }
+
+    .kontakt-poziv {
+        grid-column: span 4;
+    }
+}

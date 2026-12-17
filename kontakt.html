@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="bs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
+    <link rel="stylesheet" href="stil.css">
+    <link rel="icon" href="slike/logo.svg">
+    <title>Kontakt | Omer Kudumović</title>
+</head>
+
+<body id="vrh">
+    <header>
+        <nav class="navbar">
+            <a href="index.html" class="logo">
+                <img src="slike/logo.svg" alt="Logo sa inicijalima OK, povratak na početnu" width="54">
+            </a>
+            <div class="linkovi">
+                <a href="index.html">Početna</a>
+                <a href="galerija.html">Galerija</a>
+                <a href="blog.html">Blog</a>
+                <a href="kontakt.html" aria-current="page">Kontakt</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="sadrzaj">
+        <h1>Kontakt</h1>
+        <p class="uvod">Imaš pitanje o fotografiji, ideju za saradnju ili želiš zajedno na skijanje? Popuni formu.</p>
+        <div class="kontakt-raspored">
+            <section class="kutija">
+                <h2>Pošalji poruku</h2>
+                <form>
+                    <fieldset>
+                        <legend>Tvoji podaci</legend>
+
+                        <label for="ime">Ime i prezime</label>
+                        <input type="text" id="ime" name="ime" required>
+
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" required>
+
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Poruka</legend>
+
+                        <label for="tema">Tema</label>
+                        <select id="tema" name="tema">
+                            <option value="fotografija">Pitanje o fotografiji ili fotografisanje</option>
+                            <option value="saradnja">Saradnja</option>
+                            <option value="skijanje">Zajedničko skijanje</option>
+                            <option value="drugo">Nešto drugo</option>
+                        </select>
+
+                        <label for="datum">Željeni datum</label>
+                        <input type="date" id="datum" name="datum">
+
+                        <label for="poruka">Tvoja poruka</label>
+                        <textarea id="poruka" name="poruka" rows="5" required></textarea>
+                    </fieldset>
+
+                    <button type="submit" class="dugme">Pošalji</button>
+                </form>
+            </section>
+
+            <section class="kutija">
+                <h2>Gdje me najčešće možeš naći</h2>
+                <p>Bjelašnica, moja omiljena planina za skijanje.</p>
+                <iframe class="mapa" title="Mapa Bjelašnice na OpenStreetMap-u"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=18.20%2C43.68%2C18.32%2C43.74&amp;layer=mapnik&amp;marker=43.7086%2C18.2590"
+                    loading="lazy"></iframe>
+
+                <h2>Česta pitanja</h2>
+                <details>
+                    <summary>Da li naplaćuješ fotografisanje?</summary>
+                    <p>Ne, fotografija mi je hobi. Ako imaš ideju za zajednički projekat, javi se kroz formu.</p>
+                </details>
+                <details>
+                    <summary>Na kojim stazama skijaš?</summary>
+                    <p>Na uređenim stazama srednje težine, uglavnom na Bjelašnici, Jahorini i Vlašiću.</p>
+                </details>
+            </section>
+        </div>
+    </main>
+
+    <footer class="podnozje">
+        <div class="podnozje-linkovi">
+            <a href="index.html">Početna</a>
+            <a href="galerija.html">Galerija</a>
+            <a href="blog.html">Blog</a>
+            <a href="kontakt.html">Kontakt</a>
+        </div>
+        <p>&copy; 2026 Omer Kudumović. Sve fotografije su moje vlastite. Mapa: &copy; OpenStreetMap saradnici.</p>
+        <a href="#vrh" class="na-vrh">Nazad na vrh ↑</a>
+    </footer>
+</body>
+
+</html>
