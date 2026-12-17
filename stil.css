@@ -1,5 +1,5 @@
 /* ---------- osnova ---------- */
-/* border-box da mi padding ne povećava širinu elemenata */
+/* border-box da padding ne povećava širinu elemenata */
 *,
 *::before,
 *::after {
@@ -28,7 +28,8 @@
 /* ---------- tipografija i okvir stranice ---------- */
 /* body je grid sa 3 reda (header, main, footer), srednji je 1fr pa footer ostaje dole */
 html {
-    scroll-behavior: smooth; /* dodatak: glatko vraćanje na vrh */
+    scroll-behavior: smooth;
+    /* dodatak: glatko vraćanje na vrh */
 }
 
 body {
@@ -145,7 +146,8 @@ header {
 .linkovi a {
     display: flex;
     align-items: center;
-    min-height: 44px; /* linkovi u navigaciji min 44px */
+    min-height: 44px;
+    /* linkovi u navigaciji min 44px */
     padding: 0 0.5rem;
     border-radius: 999px;
     color: var(--boja-svijetli-tekst);
@@ -161,7 +163,7 @@ header {
     background-color: var(--boja-glavna-hover);
 }
 
-/* link stranice na kojoj se trenutno nalazim */
+/* link stranice koja je trenutno otvorena */
 .linkovi a[aria-current="page"] {
     background-color: var(--boja-akcent);
     color: var(--boja-tekst);
@@ -360,20 +362,20 @@ tbody tr:nth-child(even) {
     transition: transform 0.25s, box-shadow 0.25s;
 }
 
-.kartica > img {
+.kartica>img {
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
-    transition: transform 0.4s;
+    transition: transform 0.4s; /* transition da se slika glatko poveća na hover */
 }
 
-/* dodatak: kartica se podigne na hover */
+/* dodatak: kartica se podigne, a slika poveća na hover */
 .kartica:hover {
     transform: translateY(-6px);
     box-shadow: 0 1rem 2rem var(--boja-sjena-jaka);
 }
 
-.kartica:hover > img {
+.kartica:hover>img {
     transform: scale(1.05);
 }
 
@@ -551,6 +553,7 @@ summary:hover {
         opacity: 0;
         transform: translateY(1.5rem);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
