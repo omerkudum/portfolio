@@ -114,8 +114,8 @@ header {
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
-    padding: 0.5rem 0.75rem;
+    gap: 0.25rem;
+    padding: 0.5rem;
     border-radius: 18px;
     background-color: var(--boja-glavna);
     box-shadow: 0 0.5rem 1.5rem var(--boja-sjena-jaka);
@@ -134,23 +134,22 @@ header {
 }
 
 .logo img {
-    width: 3rem;
+    width: 2.5rem;
 }
 
 .linkovi {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.25rem;
 }
 
 .linkovi a {
     display: flex;
     align-items: center;
     min-height: 44px; /* linkovi u navigaciji min 44px */
-    padding: 0 1rem;
+    padding: 0 0.5rem;
     border-radius: 999px;
     color: var(--boja-svijetli-tekst);
-    font-size: 0.875rem;
+    font-size: 0.8rem;
     font-weight: 600;
     text-decoration: none;
     transition: background-color 0.2s, color 0.2s;
@@ -564,8 +563,25 @@ summary:hover {
 }
 
 /* ---------- veći ekrani (od 768px) ---------- */
-/* početna prelazi u 12 kolona i h1 postaje veći */
+/* početna prelazi u 12 kolona, h1 postaje veći, a navigacija dobije više prostora */
 @media (min-width: 48rem) {
+    .navbar {
+        padding: 0.5rem 0.75rem;
+    }
+
+    .logo img {
+        width: 3rem;
+    }
+
+    .linkovi {
+        gap: 0.25rem;
+    }
+
+    .linkovi a {
+        padding: 0 1rem;
+        font-size: 0.875rem;
+    }
+
     h1 {
         font-size: 3.25rem;
     }
